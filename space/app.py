@@ -72,14 +72,40 @@ with gr.Blocks(title="Agente de IA para Gestão de Varejo") as demo:
     gr.Markdown("# 🤗 Agente de IA para Gestão de Varejo")
     gr.Markdown(DESCRICAO)
     with gr.Tab("💬 Agente"):
-        gr.ChatInterface(
-            responder,
-            examples=EXEMPLOS,
-            run_examples_on_click=True,
-            cache_examples=False,
-            concurrency_limit=1,  # uma geração por vez (CPU)
-            flagging_mode="never",
-        )
+        # Chat montado à mão (em vez de gr.ChatInterface) para que as perguntas de exemplo
+        # continuem visíveis abaixo da conversa depois da primeira pergunta.
+        pergunta_atual = gr.State("")
+        chat = gr.Chatbot(height=520, show_label=False)
+        caixa = gr.Textbox(placeholder="Digite sua pergunta e tecle Enter...", show_label=False, submit_btn=True)
+        gr.Markdown("**Perguntas de exemplo** (clique para enviar):")
+        botoes_exemplo = [gr.Button(exemplo, size="sm") for exemplo in EXEMPLOS]
+        limpar = gr.Button("🗑️ Limpar conversa", size="sm", variant="secondary")
+
+        def adicionar_pergunta(mensagem: str, historico: list):
+            mensagem = (mensagem or "").strip()
+            if not mensagem:
+                return "", historico, ""
+            return "", (historico or []) + [{"role": "user", "content": mensagem}], mensagem
+
+        def gerar_resposta(mensagem: str, historico: list):
+            if not mensagem:
+                yield historico
+                return
+            anteriores = historico[:-1]  # tudo antes da pergunta que acabou de ser adicionada
+            for parcial in responder(mensagem, anteriores):
+                yield historico + parcial
+
+        def enviar(gatilho, entrada):
+            # Mesmo fluxo para Enter na caixa e para clique num exemplo:
+            # mostra a pergunta na hora e depois transmite os passos do agente.
+            gatilho(adicionar_pergunta, [entrada, chat], [caixa, chat, pergunta_atual], queue=False).then(
+                gerar_resposta, [pergunta_atual, chat], chat, concurrency_limit=1  # uma geração por vez
+            )
+
+        enviar(caixa.submit, caixa)
+        for botao in botoes_exemplo:
+            enviar(botao.click, botao)  # o valor do botão é o próprio texto da pergunta
+        limpar.click(lambda: ([], ""), None, [chat, caixa], queue=False)
     with gr.Tab("📦 Dados da loja"):
         gr.Markdown("Planilha fictícia consultada pelas ferramentas do agente (vendas = últimos 30 dias).")
         gr.Dataframe(produtos, interactive=False)
