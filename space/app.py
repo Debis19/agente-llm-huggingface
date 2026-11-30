@@ -6,7 +6,7 @@ import json
 
 import gradio as gr
 
-from agente import MODEL_ID, agente_stream, produtos
+from agente import DEVICE, MODEL_ID, agente_stream, produtos
 
 EXEMPLOS = [
     "Quais produtos eu preciso repor com urgência?",
@@ -65,7 +65,7 @@ Agente de IA (padrão **ReAct**) para a loja fictícia **TechNova**: o LLM
 (funções Python) chamar**, observa os dados reais e só então responde. Os números vêm sempre do código, nunca do modelo.
 Clique em cada passo 🛠️ para ver a ferramenta chamada e o resultado.
 
-⏳ Roda em CPU gratuita: cada resposta leva de ~10 s a ~1 min.
+{"⚡ Rodando em GPU: cada resposta leva poucos segundos." if DEVICE == "cuda" else "⏳ Rodando em CPU: cada resposta leva de ~10 s a ~1 min."}
 """
 
 with gr.Blocks(title="Agente de IA para Gestão de Varejo") as demo:

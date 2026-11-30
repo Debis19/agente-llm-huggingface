@@ -1,9 +1,9 @@
 # Agente de IA para Gestão de Varejo com Hugging Face 🤗
 
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Debis19/agente-llm-huggingface/blob/main/agente_llm_huggingface.ipynb)
-[![Demonstração no Hugging Face Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Demo-Hugging%20Face%20Spaces-yellow)](https://huggingface.co/spaces/SEU_USUARIO_HF/agente-varejo)
+[![Demonstração interativa no Colab](https://img.shields.io/badge/%F0%9F%A4%97%20Demo%20interativa-Abrir%20no%20Colab-yellow)](https://colab.research.google.com/github/Debis19/agente-llm-huggingface/blob/main/demo_colab.ipynb)
 
-> **Nada para instalar:** clique em **Abrir no Colab** para executar o notebook no navegador (com GPU gratuita), ou em **Demonstração** para conversar com o agente direto pelo site. Para só ler o código e os resultados, basta abrir o `.ipynb` aqui no GitHub.
+> **Nada para instalar:** clique em **Abrir no Colab** para executar o notebook no navegador (com GPU gratuita), ou em **Demo interativa** para abrir uma página de chat com o agente. Para só ler o código e os resultados, basta abrir o `.ipynb` aqui no GitHub.
 
 Atividade da **Semana #10**, tópico **2) LLM Agents**: construção de uma pequena aplicação de agente de IA em Python usando as bibliotecas do Hugging Face (`transformers` e `smolagents`) e um modelo open-source do Hugging Face Hub.
 
@@ -83,7 +83,13 @@ Execução registrada no notebook (CPU com 4 vCPUs, sem GPU, `bfloat16`; ~8 min 
 
 ### Opção 2: demonstração interativa (sem instalar nada)
 
-Clique em **Demonstração no Hugging Face Spaces**: uma página de chat em que você faz perguntas ao agente e vê cada ferramenta chamada. Roda em CPU gratuita, então cada resposta leva de ~10 s a ~1 min. O código está na pasta [`space/`](space/).
+Clique em **Demo interativa** no topo desta página: abre o notebook [`demo_colab.ipynb`](demo_colab.ipynb) no Google Colab, que sobe uma página de chat em que você faz perguntas ao agente e vê cada ferramenta chamada.
+
+1. *Ambiente de execução → Alterar o tipo de ambiente de execução → **GPU T4*** (gratuita).
+2. *Ambiente de execução → Executar tudo*.
+3. Na saída da última célula, clique no link **`Running on public URL: https://....gradio.live`**. Esse link pode ser enviado a outras pessoas e funciona enquanto a célula estiver rodando (até 72 h).
+
+O código da interface está na pasta [`space/`](space/), pronta também para publicar no Hugging Face Spaces (SDK Gradio).
 
 ### Opção 3: localmente (Linux, macOS ou Windows)
 
@@ -134,7 +140,8 @@ Observações:
 | `requirements.txt` | Dependências para instalação com `pip` |
 | `setup.sh` / `setup.ps1` | Preparam o ambiente (Linux/macOS e Windows) |
 | `executar.sh` / `executar.ps1` | Abrem ou executam o notebook |
-| `space/` | App web (Gradio) para publicar no Hugging Face Spaces |
+| `demo_colab.ipynb` | Abre a demonstração interativa no Colab, com link público |
+| `space/` | App web (Gradio) usada na demonstração; pronta para o Hugging Face Spaces |
 | `apresentacao.pdf` | Slides: problema, solução e resultados (a adicionar) |
 
 ## Referências
