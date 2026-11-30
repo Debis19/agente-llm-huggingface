@@ -1,0 +1,5 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.5
+transformers>=5.0
+accelerate>=1.0
+pandas>=2.0

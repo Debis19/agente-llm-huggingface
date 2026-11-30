@@ -1,0 +1,11 @@
+# Instalação com pip (alternativa ao setup.sh / setup.ps1).
+# Sem GPU NVIDIA, instale antes o PyTorch só-CPU (download bem menor):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.5
+transformers>=5.0
+smolagents[transformers]>=1.26
+accelerate>=1.0
+pandas>=2.0
+jupyter
+ipykernel
+nbconvert

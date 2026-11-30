@@ -1,0 +1,36 @@
+[project]
+name = "agente-llm-huggingface"
+version = "1.0.0"
+description = "Agente de IA para gestão de varejo com Hugging Face (transformers + smolagents)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "transformers>=5.0",
+    "smolagents[transformers]>=1.26",
+    "accelerate>=1.0",
+    "pandas>=2.0",
+    "jupyter",
+    "ipykernel",
+    "nbconvert",
+]
+
+# PyTorch é escolhido pelo setup conforme a máquina:
+#   cpu -> build só para CPU (download bem menor, ~200 MB em vez de ~3 GB)
+#   gpu -> build padrão do PyPI (inclui CUDA no Linux)
+[project.optional-dependencies]
+cpu = ["torch>=2.5"]
+gpu = ["torch>=2.5"]
+
+[tool.uv]
+package = false
+conflicts = [[{ extra = "cpu" }, { extra = "gpu" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform != 'darwin'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
