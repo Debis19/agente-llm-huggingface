@@ -9,11 +9,9 @@ Atividade da **Semana #10**, tópico **2) LLM Agents**: construção de uma pequ
 
 ## Integrantes
 
-- Nome do integrante 1
-- Nome do integrante 2
-- Nome do integrante 3
-
-> Atividade feita em grupo, com envio individual: cada integrante publica o repositório na própria conta do GitHub.
+- Débora Ramalho Robles
+- Victoria Luize Ortiz
+- Giovanna Rodrigues Cordeiro
 
 ## O problema
 
