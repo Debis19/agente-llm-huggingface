@@ -10,8 +10,6 @@ Atividade da **Semana #10**, tópico **2) LLM Agents**: construção de uma pequ
 ## Integrantes
 
 - Débora Ramalho Robles
-- Victoria Luize Ortiz
-- Giovanna Rodrigues Cordeiro
 
 ## O problema
 
