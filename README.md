@@ -138,7 +138,7 @@ Observações:
 | `executar.sh` / `executar.ps1` | Abrem ou executam o notebook |
 | `demo_colab.ipynb` | Abre a demonstração interativa no Colab, com link público |
 | `space/` | App web (Gradio) usada na demonstração; pronta para o Hugging Face Spaces |
-| `apresentacao.pdf` | Slides: problema, solução e resultados (a adicionar) |
+| `apresentacao.pdf` | Slides: problema, solução e resultados |
 
 ## Referências
 
