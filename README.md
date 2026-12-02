@@ -3,7 +3,7 @@
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Debis19/agente-llm-huggingface/blob/main/agente_llm_huggingface.ipynb)
 [![Demonstração interativa no Colab](https://img.shields.io/badge/%F0%9F%A4%97%20Demo%20interativa-Abrir%20no%20Colab-yellow)](https://colab.research.google.com/github/Debis19/agente-llm-huggingface/blob/main/demo_colab.ipynb)
 
-> **Nada para instalar:** clique em **Abrir no Colab** para executar o notebook no navegador (com GPU gratuita), ou em **Demo interativa** para abrir uma página de chat com o agente. Para só ler o código e os resultados, basta abrir o `.ipynb` aqui no GitHub.
+> **Nada para instalar:** clique em **Abrir no Colab** para executar o notebook no navegador, ou em **Demo interativa** para abrir uma página de chat com o agente.
 
 Atividade da **Semana #10**, tópico **2) LLM Agents**: construção de uma pequena aplicação de agente de IA em Python usando as bibliotecas do Hugging Face (`transformers` e `smolagents`) e um modelo open-source do Hugging Face Hub.
 
